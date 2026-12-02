@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Multiplayer FPS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="menu" class="overlay visible">
+      <div class="panel">
+        <h1>Multiplayer FPS</h1>
+        <p class="subtitle">Enter a lobby code to play with friends.</p>
+        <input id="username" type="text" placeholder="Username" maxlength="18" />
+        <input id="lobby" type="text" placeholder="Lobby Code (e.g. alpha123)" maxlength="20" />
+        <button id="joinGameBtn">Join Game</button>
+        <p class="hint">Share the same lobby code to join together.</p>
+      </div>
+    </div>
+
+    <div id="hud" class="overlay hidden">
+      <div id="top-left-hud">
+        <div id="health-bar-container">
+          <div id="health-bar-fill"></div>
+          <span id="health-text">100</span>
+        </div>
+        <div id="ammo-container">
+          <span id="weapon-name">Rifle</span>
+          <span id="ammo-text">30 / ∞</span>
+          <div id="reload-indicator">R</div>
+        </div>
+      </div>
+
+      <div id="weapon-switcher">
+        <div class="weapon-slot active" data-weapon="rifle">
+          <div class="key">1</div>
+          <div class="name">Rifle</div>
+        </div>
+        <div class="weapon-slot" data-weapon="sniper">
+          <div class="key">2</div>
+          <div class="name">Sniper</div>
+        </div>
+        <div class="weapon-slot" data-weapon="pistol">
+          <div class="key">3</div>
+          <div class="name">Pistol</div>
+        </div>
+      </div>
+
+      <div id="scoreboard" class="panel">
+        <h2>Scoreboard</h2>
+        <ul id="scoreboard-list"></ul>
+      </div>
+
+      <div id="kill-feed" class="panel small"></div>
+
+      <div id="crosshair"></div>
+      <div id="hit-marker"></div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- Three.js (global THREE) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <!-- PointerLockControls from Three.js examples -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/PointerLockControls.js"></script>
+    <!-- UI then game (so DOM + THREE/controls are ready before game logic) -->
+    <script src="ui.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
+
